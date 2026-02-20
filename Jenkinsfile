@@ -3,15 +3,15 @@ pipeline {
 
     environment {
         DOCKER_IMAGE = "hello-cicd:latest"
-        DOCKER_REGISTRY = "YOUR_DOCKERHUB_USERNAME/hello-cicd"
+        DOCKER_REGISTRY = "pratik3675/hello-cicd"
     }
 
     stages {
         stage('Checkout') {
             steps {
-                git branch: 'main', url: 'https://github.com/YOUR_USERNAME/hello-cicd.git'
+                git branch: 'main', url: 'https://github.com/pratik2989/hello-cicd.git'
             }
-        }
+        }i
 
         stage('Build') {
             steps {
@@ -39,14 +39,14 @@ pipeline {
             steps {
                 sshagent(['ec2-ssh-key']) {
                     sh '''
-                    ssh -o StrictHostKeyChecking=no ec2-user@YOUR_EC2_PUBLIC_IP "
+                    ssh -o StrictHostKeyChecking=no ec2-user@54.167.189.165 "
                         docker pull $DOCKER_REGISTRY
                         docker rm -f hello-cicd || true
-                        docker run -d --name hello-cicd $DOCKER_REGISTRY
+                        docker run -d -p 80:8080 --name hello-cicd $DOCKER_REGISTRY
                     "
                     '''
                 }
             }
         }
     }
-}
+}i
